@@ -16,9 +16,11 @@ header {
   width: 100%;
   gap: 20px;
   height: 60px;
-  background: rgb(81, 81, 67) ;
+  color: var(--text-h);
+  backdrop-filter: blur(15px);
+  background: radial-gradient(circle at right, var(--tone-black) , rgba(42, 46, 32, 0.85)) ;
   transition: 800ms;
-  border-bottom: 1px solid white;
+  border-bottom: 1px solid var(--line);
 }
 header.hidden {
   transform: translateY(-100%);
@@ -28,11 +30,17 @@ header input{
   height: 40px;
   width: 400px;
   border-radius: 10px;
-  border: 1px solid white;
+  color: var(--text-h);
+  border: 1px solid var(--line-strong);
   backdrop-filter: blur(50px);
   backdrop-filter: saturate(0);
-  background: rgba(128, 128, 128, 0);
-
+  background: rgba(10, 11, 8, 0.45);
+  outline: none;
+  transition: 300ms;
+}
+header input:focus{
+  border-color: var(--tone-gold);
+  box-shadow: 0 0 0 3px var(--gold-soft);
 }
 footer{
   position: fixed;
@@ -46,9 +54,11 @@ footer{
   width: 100%;
   gap: 20px;
   height: 60px;
-  background: rgb(81, 81, 67) ;
+  color: var(--text-h);
+  backdrop-filter: blur(25px);
+  background: radial-gradient(circle at right, var(--tone-black) , rgba(42, 46, 32, 0.85)) ;
   transition: 800ms;
-  border-top: 1px solid white;
+  border-top: 1px solid var(--line);
 }
 footer.hidden {
   transform: translateY(100%);
@@ -57,12 +67,12 @@ footer.hidden {
   padding-left: 300px;
 }
 .roll{
-  gap: 1px;
+  gap: 5px;
   display: flex;
   justify-content: flex-start;
   overflow-x: scroll;
   overflow-y: hidden;
-  height: 280px;
+  height: 300px;
   padding: 20px;
   margin-left: -20px;
   min-width: 800px;
@@ -74,6 +84,8 @@ footer.hidden {
   min-width: 180px;
   border-radius: 0px;
   transition: 600ms;
+  color: var(--text);
+  
 
   display: flex;
   align-items: center;
@@ -81,10 +93,22 @@ footer.hidden {
   flex-direction: column;
 
   cursor: pointer;
+  border: 1px solid var(--line);
+  transition: 600ms;
   padding: 20px;
+    background:
+    radial-gradient(circle at 85% 15%, rgba(205, 184, 138, 0.048), transparent 55%);
+    
+  border-radius: 20px;
+    
 }
 .card:hover{
   transform: scale(1.04) translateY(-5px);
+  color: var(--text-h);
+  background:
+    radial-gradient(circle at 85% 15%, rgba(205, 184, 138, 0.18), transparent 55%),
+    linear-gradient(125deg, var(--tone-olive) 0%, var(--tone-olive-deep) 55%, var(--tone-black) 100%);
+  border-radius: 30px;
 }
 .teks{
   display: flex;
@@ -96,9 +120,10 @@ footer.hidden {
 .tumbnail{
   height: 160px;
   width: 160px;
-  background: radial-gradient(circle at top, grey, black);
+  background: radial-gradient(circle at top, var(--tone-olive), var(--tone-black));
   backdrop-filter: blur(10px);
   border-radius: 20px;
+  border: 1px solid var(--line);
   overflow: hidden;
 }
 
@@ -126,10 +151,12 @@ footer.hidden {
   height: 200px;
   width: 88vw;
   min-width: 800px ;
-  background: rgba(128, 128, 128, 0.408);
+  background:
+    radial-gradient(circle at 85% 15%, rgba(205, 184, 138, 0.18), transparent 55%),
+    linear-gradient(125deg, var(--tone-olive) 0%, var(--tone-olive-deep) 55%, var(--tone-black) 100%);
   backdrop-filter: blur(50px);
   border-radius: 20px;
-  border: 1px solid black;
+  border: 1px solid var(--line-strong);
 
 }
 .banner .tumbnail{
@@ -137,9 +164,13 @@ footer.hidden {
   height: 100%;
   width: 100%;
   border-radius: 20px;
+  border: none;
   mask-image: radial-gradient(circle, black, rgba(0, 0, 0, 0));
   position: absolute;
 
+}
+.banner a{
+  color: var(--tone-gold);
 }
 .tag{
   display: flex;
@@ -148,18 +179,24 @@ footer.hidden {
   height: 30px;
   padding: 10px;
   width: fit-content;
-  background: rgba(128, 128, 128, 0.352);
+  color: var(--text-h);
+  background: rgba(42, 46, 32, 0.55);
   border-radius: 10px;
   backdrop-filter: blur(10px);
-  border: 1px solid black;
+  border: 1px solid var(--line);
   transition: 600ms;
   margin: 10px;
   cursor: pointer;
 }
-
+.tag:hover{
+  background: var(--tone-olive);
+  border-color: var(--tone-gold);
+  color: var(--tone-gold);
+  transform: scale(1.1)
+}
 
 .list{
-  height: 250px;
+  height: 280px;
   width: 100%;
   min-width: 800px;
 
@@ -176,24 +213,27 @@ footer.hidden {
 }
 
 .list .card{
+
   display: flex;
   flex-direction: row;
   gap: 15px;
 
   align-items: center;
   justify-content: flex-start;
-  background: black;
+  background: var(--tone-olive-deep);
+  border: 1px solid var(--line);
   height: 90%;
   min-width: 400px;
-  padding: 5px;
+  padding: 15px;
   transition: 600ms;
 }
 .list .card:hover{
   transform: scale(1.03) translateY(-3);
-  background: radial-gradient(circle at left,rgb(37, 37, 37) -20%, black 100%);
+  background: radial-gradient(circle at left, var(--tone-olive) -20%, var(--tone-olive-deep) 100%);
+  border-color: var(--line-strong);
 }
 
 .list .card img{ 
-  height:60px;
+  height:48px;
   color: white;
 }
